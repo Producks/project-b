@@ -26,21 +26,41 @@ WaitNMI:
   BEQ @Loop
   RTS
 
-;;  Y Lo pointer and X Hi pointer
-;;  Stop when I hit terminating $00
-;DumpGFXInBuffer:
-;  STY temp_lo
-;  STX temp_hi
-;  LDY #$00
-;  LDA (temp_lo), Y
-;  BEQ LeaveDumpGFXinBuffer
-;  TAX
-;@Loop:
-;  STA PPUBuffer, Y
-;  LDA (temp_lo), Y
-;  INY
-;
-;LeaveDumpGFXinBuffer:
-;  INC VRAM_Update
-;  JSR WaitNMI
-;  RTS
+LeaveDrawGraphicsPointer:
+  RTS
+
+; temp_lo and high hold the data where we are reading from
+; Len - 1 = true len. Because 0 count!
+DrawGraphicsPointer:
+  LDY #$FF
+ReadAddressDrawGraphics:
+  INY
+  LDX PPUSTATUS
+  LDA (temp_lo), Y
+  BEQ LeaveDrawGraphicsPointer ; Check if we found the terminating 0
+  STA PPUADDR
+  INY
+  LDA (temp_lo), Y
+  STA PPUADDR
+  INY
+  LDA (temp_lo), Y
+  BMI DrawRepeatPointer
+  TAX
+DrawNormalPointerLoop:
+  INY
+  LDA (temp_lo), Y
+  STA PPUDATA
+  DEX
+  BPL DrawNormalPointerLoop
+  BMI ReadAddressDrawGraphics
+
+DrawRepeatPointer:
+  AND #$7F ; Get rid of the left bit
+  TAX
+  INY
+  LDA (temp_lo), Y
+DrawRepeatPointerLoop:
+  STA PPUDATA
+  DEX
+  BPL DrawRepeatPointerLoop
+  BMI ReadAddressDrawGraphics

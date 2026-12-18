@@ -1,7 +1,7 @@
 Modules list:
 -------------
 main.o:
-    CODE              Offs=000000  Size=0002CD  Align=00001  Fill=0000
+    CODE              Offs=000000  Size=000243  Align=00001  Fill=0000
     BSS               Offs=000000  Size=000098  Align=00001  Fill=0000
     ZEROPAGE          Offs=000000  Size=000005  Align=00001  Fill=0000
     STACK             Offs=000000  Size=000100  Align=00001  Fill=0000
@@ -21,7 +21,7 @@ ZEROPAGE              000000  000004  000005  00001
 STACK                 000100  0001FF  000100  00001
 OAM                   000200  0002FF  000100  00001
 BSS                   000300  000397  000098  00001
-CODE                  008000  0082CC  0002CD  00001
+CODE                  008000  008242  000243  00001
 VECTORS               00FFFA  00FFFF  000006  00001
 
 

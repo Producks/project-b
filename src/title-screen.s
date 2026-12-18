@@ -1,68 +1,10 @@
 TitleScreen:
-  LDA #$3F
-  STA PPUADDR
-  LDA #$00
-  STA PPUADDR
-  LDY #$00
-@Loop:
-  LDA PaletteTitleScreen, Y
-  STA PPUDATA
-  INY
-  CPY #$20
-  BNE @Loop
+  LDA #<PaletteTitleScreen
+  STA temp_lo
+  LDA #>PaletteTitleScreen
+  STA temp_hi
+  JSR DrawGraphicsPointer
 
-;DumpArrowHud:
-
-SetHudBlack:
-  LDX PPUSTATUS
-  LDA #$24
-  STA PPUADDR
-  LDA #$00
-  STA PPUADDR
-  LDY #$00
-  LDA #$FF
-SetHudBlackLoop:
-  STA PPUDATA
-  INY
-  CPY #$80
-  BNE SetHudBlackLoop
-
-  LDY #$00
-Loop:
-  LDA TitleScreenGFX, Y
-  STA PPUBuffer, Y
-  INY
-  CPY #$4E
-  BNE Loop
-
-  INC VRAM_Update
-  LDA #$00
-  STA PPUSCROLL_XMirror
-  LDA #$00
-  STA PPUSCROLL_YMirror
-
-  JSR EnableNMI
-  JSR WaitNMI
-
-  LDY #$00
-Loop2:
-  LDA HudGFX, Y
-  STA PPUBuffer, Y
-  INY
-  CPY #$14
-  BNE Loop2
-  INC VRAM_Update
-  JSR WaitNMI
-
-;  LDY #$00
-;Loop3:
-;  LDA BottomHudGFX, Y
-;  STA PPUBuffer, Y
-;  INY
-;  CPY #$20
-;  BNE Loop3
-;
-;  INC VRAM_Update
   LDA #$10
   JSR SetTime
   DEC VRAM_Update
@@ -74,8 +16,10 @@ b:
   JSR WaitNMI
   JMP b
 
-
 PaletteTitleScreen:
+  .byte $3F, $00
+  .byte MACRO_LEN(@start, @end)
+@start:
   .byte $0C, $0F, $16, $30
   .byte $0C, $0F, $0F, $0F
   .byte $0C, $0F, $0F, $0F
@@ -84,36 +28,30 @@ PaletteTitleScreen:
   .byte $0C, $0F, $0F, $0F
   .byte $0C, $0F, $0F, $0F
   .byte $0C, $0F, $0F, $0F
+@end:
 
-TitleScreenGFX:
-  .byte $20, $C0, $20
-  .byte $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $4A, $4B, $4C, $4D, $4E, $4F
-  .byte $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $5A, $5B, $5C, $5D, $5E, $5F
-  .byte $40, $41, $42, $43, $44, $45, $46, $47, $48, $49, $4A, $4B, $4C, $4D, $4E, $4F
-  .byte $50, $51, $52, $53, $54, $55, $56, $57, $58, $59, $5A, $5B, $5C, $5D, $5E, $5F
-  .byte $23, $C8, $04
-  .byte $00, $00, $00, $00, $00, $00, $00, $00
+SetHudBlack:
+  .byte $24, $00, MACRO_LEN_REPEAT($80), $FD
 
-HudGFX:
- .byte $24, $43, $08
- .byte $F9, $E4, $E6, $E2
- .byte $FF, $FF, $FF, $FF, $FF, $FF, $FF
- .byte $E9, $E1, $E7, $F8, $E2
+HudTimeGFX:
+ .byte $24, $43
+ .byte MACRO_LEN(@start, @end)
+@start: 
+ .byte $29, $14, $16, $12
+@end:
+
+HudScoreGFX:
+ .byte $24, $4E
+ .byte MACRO_LEN(@start, @end)
+@start:
+ .byte $19, $11, $17, $28, $12
+@end:
+
+HudFrozenDigit:
+ .byte $24, $73
+ .byte MACRO_LEN(@start, @end)
+@start:
  .byte $00
+@end:
 
-BottomHudGFX:
-  .byte $24, $63, $0E
-  .byte $FF 
-  .byte $C0, $C0
-  .byte $FF, $FF
-  .byte $FF, $FF
-  .byte $FF, $FF
-  .byte $FF
-  .byte $C0, $C0
-  .byte $C0, $C0
-  .byte $C0, $C0
-  .byte $C0
-  .byte $FF, $FF, $FF, $FF
-  .byte $FF
-  .byte $FE, $FE, $FD, $FD, $FD, $FD
-  .byte $00
+ .byte EOF

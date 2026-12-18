@@ -2,6 +2,9 @@
 .include "../inc/controller.inc"
 .include "../inc/ram.inc"
 .include "../inc/score.inc"
+.include "../inc/general.inc"
+
+.include "../macro/macro.inc"
 
 .segment "HEADER"
   .byte "NES", $1a
