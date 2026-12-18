@@ -4,7 +4,7 @@ UpdatePowerHud:
   BEQ NoArrow
 
 PowerArrow:
-  LDA #$FE ; powa arrow
+  LDA #$0B ; powa arrow
 PowerArrowLoop:
   STA HudArrowPower, X
   DEX
@@ -13,7 +13,7 @@ PowerArrowLoop:
   BNE PowerArrowLoop
 
 NoArrow:
-  LDA #$FD ; No arrow
+  LDA #$0A ; No arrow
 NoArrowLoop:
   STA HudArrowPower, X
   DEX

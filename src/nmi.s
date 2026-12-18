@@ -91,7 +91,7 @@ DrawHudNMI:
 UpdateArrowPower:
   LDX PPUSTATUS
   STY PPUADDR
-  LDA #$79
+  LDA #$78
   STA PPUADDR
   LDX #$05
 @Loop:

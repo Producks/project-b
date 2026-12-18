@@ -1,15 +1,19 @@
 TitleScreen:
+  JSR BlankScreen
+  JSR HideAllSprites
+
   LDA #<PaletteTitleScreen
   STA temp_lo
   LDA #>PaletteTitleScreen
   STA temp_hi
   JSR DrawGraphicsPointer
 
+
   LDA #$10
   JSR SetTime
   DEC VRAM_Update
 
-  JSR WaitNMI
+  JSR EnableNMI
   JSR EnablePPU
 b:
   JSR TickTime

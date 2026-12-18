@@ -64,3 +64,42 @@ DrawRepeatPointerLoop:
   DEX
   BPL DrawRepeatPointerLoop
   BMI ReadAddressDrawGraphics
+
+BlankScreen:
+  LDX PPUSTATUS
+  LDA #$24
+  STA PPUADDR
+  LDA #$80
+  STA PPUADDR
+  LDX #$1A
+  JSR BlankScreenRoutine
+
+  LDA #$20
+  STA PPUADDR
+  LDA #$00
+  STA PPUADDR
+  LDX #$1E
+
+BlankScreenRoutine:
+  LDA #$FC
+@SetY:
+  LDY #$20
+@Loop:
+  STA PPUDATA
+  DEY
+  BNE @Loop
+  DEX
+  BNE @SetY
+  RTS
+
+HideAllSprites:
+  LDY #$00
+  LDA #$F0
+@Loop:
+  STA OAM_DMA, Y
+  INY
+  INY
+  INY
+  INY
+  BNE @Loop
+  RTS
