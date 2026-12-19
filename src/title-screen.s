@@ -8,7 +8,6 @@ TitleScreen:
   STA temp_hi
   JSR DrawGraphicsPointer
 
-
   LDA #$10
   JSR SetTime
   DEC VRAM_Update
@@ -59,3 +58,5 @@ HudFrozenDigit:
 @end:
 
  .byte EOF
+
+HudBlobSprite:

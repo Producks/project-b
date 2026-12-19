@@ -103,3 +103,12 @@ HideAllSprites:
   INY
   BNE @Loop
   RTS
+
+UpdateHeld:
+  LDA Controller_Press
+  TAY
+  EOR Controller_Held
+  AND Controller_Press
+  STA Controller_Press
+  STY Controller_Held
+  RTS

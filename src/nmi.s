@@ -8,8 +8,25 @@ NMI:
 ; OAMDMA
   LDA #$00
   STA OAMADDR
-  LDA #$02
-  STA OAMDMA
+
+; https://www.nesdev.org/wiki/Controller_reading_code#DPCM_Safety_using_OAM_DMA
+  lda #$02
+  sta OAMDMA                    ; ------ OAM DMA ------
+  ldx #1                        ; get put          <- strobe code must take an odd number of cycles total
+  stx Controller_Press + 0      ; get put get      <- buttons must be in the zeropage
+  stx CONTROLLER_ONE            ; put get put get
+  dex                           ; put get
+  stx CONTROLLER_ONE            ; put get put get
+@loop:
+  lda CONTROLLER_TWO            ; put get put GET  <- loop code must take an even number of cycles total
+  and #3                        ; put get
+  cmp #1                        ; put get
+  rol Controller_Press + 1, x   ; put get put get put get (X = 0; waste 1 cycle for alignment)
+  lda CONTROLLER_ONE            ; put get put GET
+  and #3                        ; put get
+  cmp #1                        ; put get
+  rol Controller_Press + 0      ; put get put get put
+  bcc @loop                     ; get put [get]    <- this branch must not be allowed to cross a page
 
   LDA VRAM_Update
   BEQ SetScrollNMI
@@ -76,8 +93,6 @@ DrawHudNMI:
   LDA HudBufferTimeOnes
   STA PPUDATA
 
-
-  LDX PPUSTATUS
   STY PPUADDR
   LDA #$6D
   STA PPUADDR
@@ -89,7 +104,6 @@ DrawHudNMI:
   BPL @Loop
 
 UpdateArrowPower:
-  LDX PPUSTATUS
   STY PPUADDR
   LDA #$78
   STA PPUADDR

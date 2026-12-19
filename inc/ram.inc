@@ -1,6 +1,7 @@
 .segment "ZEROPAGE"
 VRAM_Update:       .res 1   ; Check if we need to update vram
-Controller_Input:  .res 1   ; 
+Controller_Press:  .res 1   ;
+Controller_Press_2:.res 1
 Controller_Held:   .res 1   ; 
 temp_lo:           .res 1   ; temporary variable
 temp_hi:           .res 1   ; temporary variable

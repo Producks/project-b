@@ -6,3 +6,6 @@ ControllerInput_Start = %00010000
 ControllerInput_Select = %00100000
 ControllerInput_B = %01000000
 ControllerInput_A = %10000000
+
+CONTROLLER_ONE = $4016
+CONTROLLER_TWO = $4017

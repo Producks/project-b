@@ -1,9 +1,9 @@
 Modules list:
 -------------
 main.o:
-    CODE              Offs=000000  Size=000283  Align=00001  Fill=0000
+    CODE              Offs=000000  Size=0002A8  Align=00001  Fill=0000
     BSS               Offs=000000  Size=000098  Align=00001  Fill=0000
-    ZEROPAGE          Offs=000000  Size=000005  Align=00001  Fill=0000
+    ZEROPAGE          Offs=000000  Size=000006  Align=00001  Fill=0000
     STACK             Offs=000000  Size=000100  Align=00001  Fill=0000
     OAM               Offs=000000  Size=000100  Align=00001  Fill=0000
     HEADER            Offs=000000  Size=000010  Align=00001  Fill=0000
@@ -17,11 +17,11 @@ Name                   Start     End    Size  Align
 ----------------------------------------------------
 HEADER                000000  00000F  000010  00001
 TILES                 000000  001FFF  002000  00001
-ZEROPAGE              000000  000004  000005  00001
+ZEROPAGE              000000  000005  000006  00001
 STACK                 000100  0001FF  000100  00001
 OAM                   000200  0002FF  000100  00001
 BSS                   000300  000397  000098  00001
-CODE                  008000  008282  000283  00001
+CODE                  008000  0082A7  0002A8  00001
 VECTORS               00FFFA  00FFFF  000006  00001
 
 
