@@ -64,11 +64,14 @@ DrawingDone:
 SetScrollNMI:
   LDA PPUMASK_Mirror
   STA PPUMASK
+  LDA PPUCTRL_Mirror
+  STA PPUCTRL
   LDA PPUSTATUS
   LDA #$00
   STA PPUSCROLL
   LDA #$00
   STA PPUSCROLL
+
 
 ;  JSR AudioDriver
 

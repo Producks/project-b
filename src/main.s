@@ -22,10 +22,14 @@
   .byte $00         ; Default Expansion Device
 
 .segment "CODE"
-  .include "nmi.s"
-  .include "irq.s"
-  .include "reset.s"
-  .include "code.s"
+  .include "/vectors/main.s"
+  .include "/title-screen/main.s"
+  .include "/hud/main.s"
+  .include "helper.s"
+
+CommonFrame:
+
+GameplayLoop:
 
 .segment "VECTORS"
  .word NMI

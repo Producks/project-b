@@ -5,6 +5,8 @@ Controller_Press_2:.res 1
 Controller_Held:   .res 1   ; 
 temp_lo:           .res 1   ; temporary variable
 temp_hi:           .res 1   ; temporary variable
+scroll_y:          .res 1
+nametable_y:       .res 1
 
 .segment "STACK"
 Stack:          .res 256 ; Stack
