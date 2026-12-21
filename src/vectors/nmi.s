@@ -29,8 +29,7 @@ NMI:
   bcc @loop                     ; get put [get]    <- this branch must not be allowed to cross a page
 
   LDA VRAM_Update
-  BEQ SetScrollNMI
-  BMI DrawHudNMI
+  BEQ DrawHudNMI
 
 ; Drawing routine for tiles, attribute and palette!
   LDY #$00
@@ -117,5 +116,4 @@ UpdateArrowPower:
   DEX
   BPL @Loop
 
-  INC VRAM_Update
   JMP SetScrollNMI

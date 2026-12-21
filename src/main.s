@@ -27,6 +27,10 @@
   .include "/hud/main.s"
   .include "helper.s"
 
+InitBoot:
+  JSR InitHud
+  JSR TitleScreen
+
 CommonFrame:
 
 GameplayLoop:

@@ -30,3 +30,4 @@ RESET:
 @vblankwait2:
     bit $2002
     bpl @vblankwait2
+    JMP InitBoot

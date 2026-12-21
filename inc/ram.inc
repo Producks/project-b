@@ -1,18 +1,18 @@
 .segment "ZEROPAGE"
-VRAM_Update:       .res 1   ; Check if we need to update vram
-Controller_Press:  .res 1   ;
-Controller_Press_2:.res 1
-Controller_Held:   .res 1   ; 
-temp_lo:           .res 1   ; temporary variable
-temp_hi:           .res 1   ; temporary variable
-scroll_y:          .res 1
-nametable_y:       .res 1
+VRAM_Update:        .res 1   ; Check if we need to update vram
+Controller_Press:   .res 1   ;
+Controller_Press_2: .res 1
+Controller_Held:    .res 1   ; 
+temp_lo:            .res 1   ; temporary variable
+temp_hi:            .res 1   ; temporary variable
+scroll_y:           .res 1
+nametable_y:        .res 1
 
 .segment "STACK"
-Stack:          .res 256 ; Stack
+Stack:              .res 256 ; Stack
 
 .segment "OAM"
-OAM_DMA:        .res 256 ; sprite OAM data to be uploaded by DMA
+OAM_DMA:            .res 256 ; sprite OAM data to be uploaded by DMA
 
 .segment "BSS"
 PPUBuffer:          .res 128 ; Could be smaller?
