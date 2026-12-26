@@ -25,11 +25,26 @@
   .include "/vectors/main.s"
   .include "/title-screen/main.s"
   .include "/hud/main.s"
+  .include "/scroll/main.s"
   .include "helper.s"
 
 InitBoot:
   JSR InitHud
-  JSR TitleScreen
+  JSR InitTitleScreen
+
+TitleScreenFrame:
+  JSR WaitNMI
+  JSR UpdateHeld
+  LDA Controller_Press
+  AND #ControllerInput_Start
+  BNE InitStageScreen
+;  JSR SpriteZeroHitScroll
+  JMP TitleScreenFrame
+
+InitStageScreen:
+  JSR SpriteZeroHitScroll
+  JSR WaitNMI
+  JMP InitStageScreen
 
 CommonFrame:
 

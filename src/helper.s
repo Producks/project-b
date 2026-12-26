@@ -96,7 +96,7 @@ SetY:
   RTS
 
 HideAllSprites:
-  LDY #$00
+  LDY #$04
   LDA #$F0
 @Loop:
   STA OAM_DMA, Y

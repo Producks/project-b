@@ -1,9 +1,10 @@
+SpriteZeroHitScroll:
 WasteTimeUntilNoNMI:
   BIT PPUSTATUS
   BVS WasteTimeUntilNoNMI
 
+; Do logic here to waste time? Or before it...
 PrepareSplitScroll:
-; add logic here
   LDA #$00
 
 SpriteZeroHitLoop:
@@ -15,5 +16,5 @@ SpriteZeroHitLoop:
 
 ; Hblank write
   STA PPUSCROLL ; X to $2005
-  STY PPUADDR   ; coarse YY XXXX
+  STA PPUADDR   ; coarse YY XXXX
   RTS

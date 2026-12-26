@@ -1,5 +1,4 @@
 HudGFX:
-
 SetHudBlack:
   .byte $24, $00, MACRO_LEN_REPEAT($80), $FD
 
@@ -23,5 +22,9 @@ HudFrozenDigit:
 @start:
  .byte $00
 @end:
+
+HudAttributeData:
+  .byte $27, $C0
+  .byte MACRO_LEN_REPEAT($08), $FF
 
  .byte EOF

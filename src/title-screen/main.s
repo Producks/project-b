@@ -1,11 +1,5 @@
-
-TitleScreen:
-  JSR InitTitleScreen
-  JSR EnableNMI
-  JSR EnablePPU
-
-b:
-  JMP b
+TitleScreenLoop:
+  JMP TitleScreenLoop
 
 .include "init.s"
 .include "gfx.s"

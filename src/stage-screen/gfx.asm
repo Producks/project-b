@@ -1,0 +1,4 @@
+BaseStageScreenGFX:
+
+AttributeBaseStage:
+  .byte $

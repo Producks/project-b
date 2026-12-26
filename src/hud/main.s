@@ -15,7 +15,7 @@ InitHud:
   STA temp_lo
   LDA #>HudGFX
   STA temp_hi
-  JMP DrawGraphicsPointer
+  JSR DrawGraphicsPointer
 
 ; Setup sprite 0 hit for the hud
   LDA #$17

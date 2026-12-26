@@ -6,4 +6,6 @@ InitTitleScreen:
   STA temp_lo
   LDA #>TitleScreenGFX
   STA temp_hi
-  JMP DrawGraphicsPointer
+  JSR DrawGraphicsPointer
+  JSR EnableNMI
+  JMP EnablePPU
